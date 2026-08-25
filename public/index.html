@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinivolve Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark">C</span><span>CLINIVOLVE <em>AI CONSOLE</em></span></div>
+      <div class="status"><span class="dot"></span> API ONLINE <span class="divider"></span> LOCAL WORKSPACE</div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">CLINIC OPERATIONS / RAG ASSISTANT</p>
+      <h1>Ask the clinic<br><span>knowledge base.</span></h1>
+      <p class="lede">A focused test surface for tenant-scoped retrieval and safe patient responses.</p>
+    </section>
+
+    <section class="workspace">
+      <form id="query-form" class="panel composer">
+        <div class="panel-head"><span>01 / PATIENT QUERY</span><span class="lock">TENANT LOCKED</span></div>
+        <label for="clinic-id">Clinic ID</label>
+        <input id="clinic-id" name="clinic_id" value="clinic-a" required maxlength="100">
+        <label for="patient-query">Message</label>
+        <textarea id="patient-query" name="patient_query" rows="7" maxlength="4000" required placeholder="Ask about appointments, hours, or clinic policies..."></textarea>
+        <div class="form-foot"><span id="counter">0 / 4000</span><button type="submit" id="submit">Retrieve &amp; answer <span>↗</span></button></div>
+      </form>
+
+      <section class="panel response-panel">
+        <div class="panel-head"><span>02 / ASSISTANT RESPONSE</span><span id="latency">WAITING</span></div>
+        <div id="empty" class="empty"><span class="signal">✦</span><p>Your response will appear here.</p><small>Retrieval is scoped to the clinic ID above.</small></div>
+        <div id="result" class="hidden">
+          <p id="response-text" class="response-text"></p>
+          <div class="result-meta"><span id="result-clinic"></span><span id="result-latency"></span></div>
+          <h3>Retrieved context</h3>
+          <div id="sources" class="sources"></div>
+        </div>
+        <div id="error" class="error hidden"></div>
+      </section>
+    </section>
+
+    <footer><span>PII SANITIZATION ENABLED</span><span>QDRANT TENANT FILTER REQUIRED</span><span>LATENCY MEASURED SERVER-SIDE</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
